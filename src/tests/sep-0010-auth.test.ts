@@ -22,7 +22,7 @@ function parseSep10Challenge(txXdr: string, expectedServerDomain: string, expect
   for (const op of tx.operations) {
     if (op.type === "manageData") {
       if (op.name === "client_domain") {
-        clientDomain = op.value?.toString() || "";
+        clientDomain = op.value ? new TextDecoder().decode(op.value) : "";
       } else if (op.name.endsWith(" auth")) {
         serverDomain = op.name.slice(0, -" auth".length);
       }
